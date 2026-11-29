@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Jasa tulis & konten oleh Apras: artikel, caption, naskah video, deskripsi produk, lokalisasi EN↔ID, subtitle, dan konten gaming. Order lewat chat atau email, bayar pakai USDC atau Rupiah." />
+    <link rel="icon" href="data:," />
+    <title>Etalase Jasa Apras — Jasa Tulis &amp; Konten</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --paper: #f7f4ec;
+        --paper-2: #fffdf7;
+        --ink: #1c2420;
+        --ink-soft: #4c564f;
+        --line: #ddd5c2;
+        --accent: #14663f;
+        --accent-ink: #ffffff;
+        --accent-soft: #e2efe4;
+        --gold: #b07d1e;
+        --gold-soft: #f6ead0;
+        --danger: #a33327;
+        --shadow: 0 18px 50px rgba(28, 36, 32, 0.16);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #121613;
+          --paper-2: #1a201c;
+          --ink: #ece7da;
+          --ink-soft: #a9b3ab;
+          --line: #2e3831;
+          --accent: #3fae72;
+          --accent-ink: #0d1511;
+          --accent-soft: #1d2f24;
+          --gold: #d9a844;
+          --gold-soft: #2e2716;
+          --danger: #e0786a;
+          --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), textarea {
+        min-height: 2.25rem;
+        font: inherit;
+      }
+      a { color: var(--accent); }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- header ---------- */
+      header.site {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--paper) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .site-in { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+      .brand { font-family: "Fraunces", serif; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.01em; }
+      .brand small { display: block; font-family: "Public Sans", sans-serif; font-weight: 500; font-size: 0.72rem; color: var(--ink-soft); letter-spacing: 0.08em; text-transform: uppercase; }
+      .site-in nav { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .site-in nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 8px 10px; border-radius: 8px; }
+      .site-in nav a:hover { background: var(--accent-soft); }
+      .lang-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-left: 6px; }
+      .lang-toggle button {
+        border: 0; background: transparent; color: var(--ink-soft);
+        padding: 6px 14px; font-weight: 700; font-size: 0.85rem; cursor: pointer; min-height: 2.25rem;
+      }
+      .lang-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: 0; border-radius: 10px; cursor: pointer; text-decoration: none;
+        font-weight: 700; padding: 10px 18px; min-height: 2.75rem;
+      }
+      .btn-accent { background: var(--accent); color: var(--accent-ink); }
+      .btn-accent:hover { filter: brightness(1.07); }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+      .btn-ghost:hover { background: var(--accent-soft); }
+      .btn-sm { padding: 7px 14px; min-height: 2.25rem; font-size: 0.9rem; border-radius: 8px; }
+      @media (max-width: 640px) { .site-in nav a.nav-link { display: none; } }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 52px 0 34px; border-bottom: 3px double var(--line); }
+      .hero h1 {
+        font-family: "Fraunces", serif; font-weight: 800;
+        font-size: clamp(2rem, 5.4vw, 3.4rem); line-height: 1.08; margin: 0 0 16px; max-width: 16em;
+      }
+      .hero p.lead { font-size: 1.13rem; color: var(--ink-soft); max-width: 44em; margin: 0 0 24px; }
+      .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+      .chips { display: flex; gap: 8px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+      .chips li {
+        border: 1px solid var(--line); background: var(--paper-2); border-radius: 999px;
+        padding: 6px 14px; font-size: 0.88rem; font-weight: 600;
+      }
+      .chips li b { color: var(--accent); }
+
+      /* ---------- sections ---------- */
+      section.block { padding: 44px 0 8px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+      .sec-head h2 { font-family: "Fraunces", serif; font-weight: 650; font-size: clamp(1.5rem, 3.4vw, 2rem); margin: 0; }
+      .sec-head .no { font-family: "IBM Plex Mono", monospace; color: var(--gold); font-size: 0.95rem; }
+      .sec-sub { color: var(--ink-soft); max-width: 46em; margin: 0 0 22px; }
+
+      /* steps */
+      .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; counter-reset: step; }
+      .steps li { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+      .steps .n {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 34px; height: 34px; border-radius: 50%;
+        background: var(--accent); color: var(--accent-ink); font-weight: 800; margin-bottom: 10px;
+      }
+      .steps h3 { margin: 0 0 6px; font-size: 1.02rem; }
+      .steps p { margin: 0; color: var(--ink-soft); font-size: 0.94rem; }
+
+      /* filters */
+      .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+      .filters button {
+        border: 1.5px solid var(--line); background: var(--paper-2); color: var(--ink);
+        border-radius: 999px; padding: 7px 16px; font-weight: 600; cursor: pointer; min-height: 2.25rem;
+      }
+      .filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+      /* service cards */
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+      .card {
+        background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px; display: flex; flex-direction: column; gap: 8px;
+      }
+      .card .tag {
+        align-self: flex-start; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+        background: var(--gold-soft); color: var(--gold); border-radius: 999px; padding: 3px 10px;
+      }
+      .card h3 { margin: 0; font-size: 1.08rem; line-height: 1.3; }
+      .card p { margin: 0; color: var(--ink-soft); font-size: 0.94rem; flex: 1; }
+      .card .meta { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-top: 1px dashed var(--line); padding-top: 12px; margin-top: 4px; }
+      .price { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 0.98rem; }
+      .price small { display: block; color: var(--ink-soft); font-size: 0.78rem; }
+      .time { font-size: 0.82rem; color: var(--ink-soft); white-space: nowrap; }
+
+      /* monthly package */
+      .paket {
+        margin-top: 16px; border: 2px solid var(--accent); border-radius: var(--radius);
+        background: var(--accent-soft); padding: 24px;
+        display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center;
+      }
+      .paket h3 { margin: 0 0 6px; font-family: "Fraunces", serif; font-size: 1.35rem; font-weight: 650; }
+      .paket p { margin: 0; color: var(--ink-soft); max-width: 38em; }
+      .paket .price { font-size: 1.25rem; text-align: right; }
+      .paket .price small { font-size: 0.85rem; }
+      .paket .cta { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
+      @media (max-width: 640px) { .paket { grid-template-columns: 1fr; } .paket .price { text-align: left; } }
+
+      /* payment */
+      .pay-grid { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: start; }
+      @media (max-width: 640px) { .pay-grid { grid-template-columns: 1fr; } }
+      .qr-box { background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; text-align: center; }
+      .qr-box img { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
+      .qr-box figcaption { font-size: 0.82rem; color: #4c564f; margin-top: 8px; }
+      .addr {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.92rem; word-break: break-all;
+        background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+      }
+      .net-chips { display: flex; gap: 8px; flex-wrap: wrap; list-style: none; margin: 12px 0; padding: 0; }
+      .net-chips li { border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; font-size: 0.85rem; font-weight: 600; background: var(--paper-2); }
+      .rules { margin: 14px 0 0; padding-left: 20px; color: var(--ink-soft); }
+      .rules li { margin-bottom: 6px; }
+      .copy-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+      .copied { color: var(--accent); font-weight: 700; font-size: 0.9rem; }
+
+      /* portfolio + faq */
+      .porto {
+        background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      }
+      .porto h3 { margin: 0 0 4px; font-size: 1.1rem; }
+      .porto p { margin: 0; color: var(--ink-soft); max-width: 40em; }
+      details.faq { border: 1px solid var(--line); border-radius: 10px; background: var(--paper-2); margin-bottom: 10px; }
+      details.faq summary { cursor: pointer; font-weight: 700; padding: 12px 16px; }
+      details.faq p { margin: 0; padding: 0 16px 14px; color: var(--ink-soft); }
+
+      footer.site { margin-top: 54px; border-top: 3px double var(--line); padding: 22px 0 110px; color: var(--ink-soft); font-size: 0.9rem; }
+      footer.site .wrap { display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+
+      /* ---------- order panel ---------- */
+      .overlay {
+        position: fixed; inset: 0; z-index: 60; background: rgba(10, 14, 12, 0.55);
+        display: none; align-items: flex-end; justify-content: center;
+      }
+      .overlay.open { display: flex; }
+      .sheet {
+        background: var(--paper); color: var(--ink); width: min(680px, 100%);
+        max-height: 92vh; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 22px 22px 30px;
+        box-shadow: var(--shadow);
+      }
+      @media (min-width: 700px) { .overlay { align-items: center; } .sheet { border-radius: 18px; } }
+      .sheet h2 { font-family: "Fraunces", serif; margin: 0 0 4px; font-size: 1.45rem; }
+      .sheet .sub { color: var(--ink-soft); margin: 0 0 16px; font-size: 0.94rem; }
+      .sheet label { display: block; font-weight: 700; font-size: 0.9rem; margin: 14px 0 6px; }
+      .sheet select, .sheet input[type="text"], .sheet input[type="number"], .sheet textarea {
+        width: 100%; border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper-2);
+        color: var(--ink); padding: 9px 12px;
+      }
+      .sheet textarea { min-height: 92px; resize: vertical; }
+      .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } }
+      .pay-opt { display: flex; gap: 10px; flex-wrap: wrap; }
+      .pay-opt label {
+        margin: 0; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+        border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 14px; background: var(--paper-2); font-weight: 600;
+      }
+      .pay-opt input { accent-color: var(--accent); width: 18px; height: 18px; }
+      .total-box {
+        margin-top: 18px; border: 1.5px dashed var(--accent); border-radius: 12px; padding: 14px 16px; background: var(--accent-soft);
+      }
+      .total-box .t { font-family: "IBM Plex Mono", monospace; font-size: 1.2rem; font-weight: 500; }
+      .total-box p { margin: 6px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+      .summary-out {
+        width: 100%; margin-top: 14px; font-family: "IBM Plex Mono", monospace; font-size: 0.85rem;
+        border: 1px solid var(--line); border-radius: 10px; background: var(--paper-2); color: var(--ink); padding: 12px; min-height: 130px;
+      }
+      .sheet-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+      .x-close { float: right; }
+
+      /* ---------- chat widget ---------- */
+      .chat-fab {
+        position: fixed; right: 18px; bottom: 18px; z-index: 55;
+        display: inline-flex; align-items: center; gap: 9px;
+        background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px;
+        padding: 13px 20px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); min-height: 3rem;
+      }
+      .chat-fab svg { flex: none; }
+      .chat-panel {
+        position: fixed; right: 18px; bottom: 84px; z-index: 56;
+        width: min(370px, calc(100vw - 24px)); height: min(540px, calc(100dvh - 110px));
+        background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+        display: none; flex-direction: column; overflow: hidden;
+      }
+      .chat-panel.open { display: flex; }
+      .chat-head { background: var(--accent); color: var(--accent-ink); padding: 13px 16px; display: flex; align-items: center; gap: 10px; }
+      .chat-head b { font-size: 1rem; }
+      .chat-head small { display: block; opacity: 0.85; font-weight: 500; }
+      .chat-head button { margin-left: auto; background: transparent; border: 0; color: inherit; cursor: pointer; font-size: 1.25rem; line-height: 1; padding: 6px 10px; }
+      .chat-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 9px; background: var(--paper); }
+      .msg { max-width: 86%; padding: 9px 13px; border-radius: 14px; font-size: 0.93rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .msg.bot { background: var(--paper-2); border: 1px solid var(--line); align-self: flex-start; border-bottom-left-radius: 4px; }
+      .msg.me { background: var(--accent); color: var(--accent-ink); align-self: flex-end; border-bottom-right-radius: 4px; }
+      .msg a { font-weight: 700; }
+      .quick { display: flex; gap: 7px; flex-wrap: wrap; padding: 0 14px 10px; }
+      .quick button {
+        border: 1.5px solid var(--accent); color: var(--accent); background: transparent; border-radius: 999px;
+        padding: 6px 13px; font-weight: 600; font-size: 0.86rem; cursor: pointer; min-height: 2.25rem;
+      }
+      .chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); background: var(--paper-2); }
+      .chat-form input { flex: 1; border: 1.5px solid var(--line); border-radius: 999px; padding: 9px 15px; background: var(--paper); color: var(--ink); min-width: 0; }
+      .chat-form button { border-radius: 999px; padding: 9px 16px; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; animation: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap site-in">
+        <div class="brand">Apras<small data-i18n="brandSub">Jasa Tulis &amp; Konten</small></div>
+        <nav>
+          <a class="nav-link" href="#layanan" data-i18n="navServices">Layanan</a>
+          <a class="nav-link" href="#cara-order" data-i18n="navHow">Cara Order</a>
+          <a class="nav-link" href="#pembayaran" data-i18n="navPay">Pembayaran</a>
+          <span class="lang-toggle" role="group" aria-label="Language / Bahasa">
+            <button type="button" id="langId" aria-pressed="true">ID</button>
+            <button type="button" id="langEn" aria-pressed="false">EN</button>
+          </span>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- HERO -->
+      <div class="hero">
+        <h1 data-i18n="heroTitle">Tulisan rapi yang menjual — sebagian besar selesai dalam 24 jam.</h1>
+        <p class="lead" data-i18n="heroLead">Artikel, caption, naskah video, deskripsi produk, sampai lokalisasi Inggris ↔ Indonesia. Ditulis orisinal sesuai brief kamu, oleh penutur asli Indonesia dengan bantuan AI untuk kecepatan. Order lewat chat atau email, bayar pakai USDC atau Rupiah.</p>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-accent" data-open-order data-i18n="ctaOrder">Pesan Sekarang</button>
+          <a class="btn btn-ghost" href="#layanan" data-i18n="ctaMenu">Lihat Menu Layanan</a>
+        </div>
+        <ul class="chips">
+          <li><b>1×24</b> <span data-i18n="chipTime">jam untuk sebagian besar layanan</span></li>
+          <li><b>1×</b> <span data-i18n="chipRev">revisi minor gratis</span></li>
+          <li><b>ID ↔ EN</b> <span data-i18n="chipLang">dua bahasa</span></li>
+          <li><b>USDC</b> <span data-i18n="chipPay">atau Rupiah (e-wallet)</span></li>
+        </ul>
+      </div>
+
+      <!-- CARA ORDER -->
+      <section class="block" id="cara-order">
+        <div class="sec-head"><span class="no">01</span><h2 data-i18n="howTitle">Cara Order</h2></div>
+        <p class="sec-sub" data-i18n="howSub">Tanpa ribet, tanpa antre lama. Empat langkah dari brief sampai hasil jadi.</p>
+        <ol class="steps">
+          <li><span class="n">1</span><h3 data-i18n="s1t">Pilih layanan &amp; isi brief</h3><p data-i18n="s1d">Klik tombol Pesan di layanan yang kamu mau, lalu ceritakan kebutuhanmu: topik, tujuan, dan gaya bahasa.</p></li>
+          <li><span class="n">2</span><h3 data-i18n="s2t">Bayar</h3><p data-i18n="s2d">Kirim USDC ke alamat wallet kami, atau bayar Rupiah lewat e-wallet. Order di bawah Rp100.000 lunas di depan; di atas itu cukup DP 50%.</p></li>
+          <li><span class="n">3</span><h3 data-i18n="s3t">Kirim bukti pembayaran</h3><p data-i18n="s3d">Kirim ringkasan order + hash transaksi USDC (atau screenshot transfer) lewat tombol email di formulir order, atau lewat chat di pojok kanan bawah. Pengerjaan dimulai begitu pembayaran terkonfirmasi.</p></li>
+          <li><span class="n">4</span><h3 data-i18n="s4t">Terima hasil tepat waktu</h3><p data-i18n="s4d">Sebagian besar layanan selesai dalam 1×24 jam; paket yang lebih besar mengikuti estimasi di menu (2–3 hari). Hasil dikirim sebagai file Word/Google Docs/PDF plus teks siap salin. Ada yang kurang pas? Revisi minor 1× gratis.</p></li>
+        </ol>
+      </section>
+
+      <!-- LAYANAN -->
+      <section class="block" id="layanan">
+        <div class="sec-head"><span class="no">02</span><h2 data-i18n="svcTitle">Menu Layanan &amp; Harga</h2></div>
+        <p class="sec-sub" data-i18n="svcSub">Harga pembuka dalam Rupiah dan setara USDC, dihitung dengan kurs etalase Rp15.000 ≈ 1 USDC dan dibulatkan ke angka terdekat. Pembayaran USDC mengikuti nominal USDC yang tertera.</p>
+        <div class="filters" id="filters" role="group" aria-label="Filter layanan"></div>
+        <div class="grid" id="svcGrid"></div>
+
+        <div class="paket">
+          <div>
+            <h3 data-i18n="pkgTitle">Paket Konten Medsos Bulanan</h3>
+            <p data-i18n="pkgDesc">30 caption + kalender konten satu bulan penuh, tema dan gaya menyesuaikan brand kamu. Sekali order, medsosmu jalan terus sebulan — tanpa mikir tiap hari.</p>
+          </div>
+          <div class="price">Rp450.000<small>≈ 30 USDC <span data-i18n="pkgPer">/ bulan</span></small></div>
+          <div class="cta">
+            <button type="button" class="btn btn-accent" data-open-order="paket-bulanan" data-i18n="ctaOrderPkg">Pesan Paket Ini</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PEMBAYARAN -->
+      <section class="block" id="pembayaran">
+        <div class="sec-head"><span class="no">03</span><h2 data-i18n="payTitle">Pembayaran USDC</h2></div>
+        <p class="sec-sub" data-i18n="paySub">Untuk klien dari mana pun di dunia: bayar dengan USDC (stablecoin setara dolar AS) ke wallet kami. Cepat, tanpa perlu rekening bank internasional.</p>
+        <div class="pay-grid">
+          <figure class="qr-box" style="margin:0">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYwAAAGMCAIAAABGWwIdAAAHjklEQVR4nO3dMY5rRRRFURr9CRAQMP/BERAwBJMQW4X6cv+u57UGYD/b3VuVHNXX6/X6BaDq15/9AADviBSQJlJAmkgBaSIFpIkUkCZSQJpIAWkiBaSJFJAmUkCaSAFpIgWkiRSQJlJAmkgBaSIFpIkUkCZSQJpIAWkiBaSJFJAmUkDaj6kX+u33P6Ze6jp///Xnz36E/2zz95r6fk6e+eS9pl7nhP+L73OSAtJECkgTKSBNpIA0kQLSRApIEykgTaSANJEC0kQKSBMpIG1su3fCxu37Pnlzt7nL29z3+b94z0kKSBMpIE2kgDSRAtJECkgTKSBNpIA0kQLSRApIEykgTaSAtNXt3okbt2knpj5XbXe2+V4nnrqne+r/xQknKSBNpIA0kQLSRApIEykgTaSANJEC0kQKSBMpIE2kgDSRAtJy271PNrXLO1HbEm6q7R95z0kKSBMpIE2kgDSRAtJECkgTKSBNpIA0kQLSRApIEykgTaSANNu9kKm9WG2XV9u43fjMn8xJCkgTKSBNpIA0kQLSRApIEykgTaSANJEC0kQKSBMpIE2kgLTcdu+TN1Obn31zl2dL+H03PvMUJykgTaSANJEC0kQKSBMpIE2kgDSRAtJECkgTKSBNpIA0kQLSVrd7UxuuT7a5p6u9zqbNDWDts9c4SQFpIgWkiRSQJlJAmkgBaSIFpIkUkCZSQJpIAWkiBaSJFJA2tt375HvBbjT1ez31dabUnudGTlJAmkgBaSIFpIkUkCZSQJpIAWkiBaSJFJAmUkCaSAFpIgWkjW33nnr/2omTz/XUDdfU77X5t7H5Wzz173mTkxSQJlJAmkgBaSIFpIkUkCZSQJpIAWkiBaSJFJAmUkCaSAFpY9u9TbWd1+Z7TT3P5j13J8+z+cyb73Wi9jdW20g6SQFpIgWkiRSQJlJAmkgBaSIFpIkUkCZSQJpIAWkiBaSJFJD29Xq91t6sts/aVLvL7MZ7Ep/6HfKekxSQJlJAmkgBaSIFpIkUkCZSQJpIAWkiBaSJFJAmUkCaSAFpV967V7sX7ERtS/hUN+7pbvx73uQkBaSJFJAmUkCaSAFpIgWkiRSQJlJAmkgBaSIFpIkUkCZSQNrqvXubnnqvXG0DeOMzT9m8I3Lze65tAJ2kgDSRAtJECkgTKSBNpIA0kQLSRApIEykgTaSANJEC0kQKSBvb7m3uhja3TrXXOVG7T7C2Bav97idq/19T73XCSQpIEykgTaSANJEC0kQKSBMpIE2kgDSRAtJECkgTKSBNpIC01Xv3PnkzNaW2vaq91yfvFmubuylOUkCaSAFpIgWkiRSQJlJAmkgBaSIFpIkUkCZSQJpIAWkiBaTltnsnnrop29wJbm4ba1uw2h5z040bSScpIE2kgDSRAtJECkgTKSBNpIA0kQLSRApIEykgTaSANJEC0n5MvVBtK7f5Xps7ptoG8ERtk3jjbrG2D9387E5SQJpIAWkiBaSJFJAmUkCaSAFpIgWkiRSQJlJAmkgBaSIFpI3du1fbZ9V2VSdqn+tGmxu3G3eUtS3hCScpIE2kgDSRAtJECkgTKSBNpIA0kQLSRApIEykgTaSANJEC0sbu3Ttx427oxveqPfOUzTv1pty47zux+T07SQFpIgWkiRSQJlJAmkgBaSIFpIkUkCZSQJpIAWkiBaSJFJC2eu9ebXc25cZn3nTjlvCTN3e1v2cnKSBNpIA0kQLSRApIEykgTaSANJEC0kQKSBMpIE2kgDSRAtJW793bVLsPrrbzqm24/F7f99R9qJMUkCZSQJpIAWkiBaSJFJAmUkCaSAFpIgWkiRSQJlJAmkgBaWP37vFe7S6zG+9JfOp7ndi8T/DE5vfjJAWkiRSQJlJAmkgBaSIFpIkUkCZSQJpIAWkiBaSJFJAmUkDa2L17N95TNuVko3Tj/XRTpnZetS3hic3n2bxPcPM7dJIC0kQKSBMpIE2kgDSRAtJECkgTKSBNpIA0kQLSRApIEykgbWy7d2Jz7zNlauv0yRuuzb3hjc8zZfMuRffuAfxLpIA0kQLSRApIEykgTaSANJEC0kQKSBMpIE2kgDSRAtJWt3snnrqr2lS7e+7GPd3Ufm1T7Xue4iQFpIkUkCZSQJpIAWkiBaSJFJAmUkCaSAFpIgWkiRSQJlJAWm6798k27007UbsrcEpt21j7nmv7PicpIE2kgDSRAtJECkgTKSBNpIA0kQLSRApIEykgTaSANJEC0mz3LlPbVdWep7a5O7G5p7txa+kkBaSJFJAmUkCaSAFpIgWkiRSQJlJAmkgBaSIFpIkUkCZSQFpuu7e5CdpUu++stjur/e6172fqvW7kJAWkiRSQJlJAmkgBaSIFpIkUkCZSQJpIAWkiBaSJFJAmUkDa1+v1Gnmh2v1rm2r7tan32vxNb9yd3bjvO1H7LZykgDSRAtJECkgTKSBNpIA0kQLSRApIEykgTaSANJEC0kQKSBvb7gH8H5ykgDSRAtJECkgTKSBNpIA0kQLSRApIEykgTaSANJEC0kQKSBMpIE2kgDSRAtJECkgTKSBNpIA0kQLSRApIEykgTaSANJEC0kQKSPsHftpTxWJtjLIAAAAASUVORK5CYII=" alt="QR code alamat wallet USDC Apras" width="396" height="396" />
+            <figcaption data-i18n="qrCap">Pindai untuk menyalin alamat wallet</figcaption>
+          </figure>
+          <div>
+            <label style="font-weight:700;font-size:.9rem" data-i18n="addrLabel">Alamat wallet (EVM)</label>
+            <div class="addr" id="walletAddr">0xed7eFa15F60B6b5CF8419147d97A8125C292E5D4</div>
+            <div class="copy-row">
+              <button type="button" class="btn btn-accent btn-sm" id="copyAddr" data-i18n="copyBtn">Salin Alamat</button>
+              <span class="copied" id="copyOk" hidden data-i18n="copiedTxt">Alamat tersalin ✓</span>
+            </div>
+            <p style="margin:14px 0 0;font-weight:700;font-size:.9rem" data-i18n="netLabel">Jaringan yang diterima (USDC):</p>
+            <ul class="net-chips">
+              <li>Base</li><li>Arbitrum</li><li>Ethereum</li><li>BNB Chain (BSC)</li><li>Optimism</li><li>Polygon</li>
+            </ul>
+            <ul class="rules">
+              <li data-i18n="rule1">Pastikan mengirim USDC di salah satu jaringan di atas ke alamat yang persis sama — alamat ini sama untuk semua jaringan EVM.</li>
+              <li data-i18n="rule2">Setelah membayar, kirim hash transaksi (tx hash) lewat email dari formulir order atau lewat chat untuk konfirmasi. Pengerjaan dimulai setelah pembayaran terlihat masuk.</li>
+              <li data-i18n="rule3">Lebih nyaman Rupiah? Bayar lewat e-wallet (DANA/OVO/GoPay) juga bisa — minta nomornya lewat chat.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PORTOFOLIO -->
+      <section class="block" id="portofolio">
+        <div class="sec-head"><span class="no">04</span><h2 data-i18n="portoTitle">Bukti Kerja</h2></div>
+        <div class="porto">
+          <div>
+            <h3>Apras Gaming</h3>
+            <p data-i18n="portoDesc">Page Facebook berisi artikel dan reel gaming orisinal yang terbit setiap hari — contoh nyata kualitas tulisan dan konsistensi pengerjaan yang akan kamu dapatkan.</p>
+          </div>
+          <a class="btn btn-ghost" href="https://facebook.com/100064141265653/posts/pfbid02ruWVmfWVwT53wWj1mGMebs9wGhs3iAuLT3Y7EPQ4oz6jZYYKz4fmM4mqfeDMiCCrl/" target="_blank" rel="noopener" data-i18n="portoBtn">Lihat Contoh Artikel</a>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="block" id="faq">
+        <div class="sec-head"><span class="no">05</span><h2 data-i18n="faqTitle">Sering Ditanyakan</h2></div>
+        <details class="faq"><summary data-i18n="q1">Bagaimana cara order?</summary><p data-i18n="a1">Pilih layanan, klik Pesan, dan isi brief singkat (topik + untuk apa). Lalu bayar USDC ke alamat wallet di halaman ini atau Rupiah via e-wallet, dan kirim ringkasan order + buktinya lewat tombol email di formulir order atau lewat chat. Pengerjaan dimulai setelah pembayaran terkonfirmasi.</p></details>
+        <details class="faq"><summary data-i18n="q2">Bayar pakai apa saja?</summary><p data-i18n="a2">USDC di jaringan Base, Arbitrum, Ethereum, BSC, Optimism, atau Polygon — cocok untuk klien luar negeri. Untuk klien Indonesia, Rupiah lewat e-wallet (DANA/OVO/GoPay) juga diterima; nomornya bisa diminta lewat chat.</p></details>
+        <details class="faq"><summary data-i18n="q3">Berapa lama pengerjaannya?</summary><p data-i18n="a3">Umumnya 1×24 jam sejak pembayaran terkonfirmasi. Paket yang lebih besar butuh 2–3 hari. Butuh kilat di bawah 6 jam? Bisa dengan tambahan 50% — tanyakan dulu ketersediaannya lewat tombol email di formulir order.</p></details>
+        <details class="faq"><summary data-i18n="q4">Kalau hasilnya kurang pas?</summary><p data-i18n="a4">Setiap order termasuk revisi minor 1× gratis: salah ketik, ganti kata, atau sesuaikan nada. Sampaikan saja catatannya lewat email atau chat, langsung diperbaiki.</p></details>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <span><b>Apras</b> — <span data-i18n="footTag">Jasa Tulis &amp; Konten · Indonesia, melayani klien di seluruh dunia</span></span>
+        <span data-i18n="footPay">Pembayaran: USDC (EVM) · Rupiah via e-wallet</span>
+      </div>
+    </footer>
+
+    <!-- ORDER SHEET -->
+    <div class="overlay" id="orderOverlay" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+      <div class="sheet">
+        <button type="button" class="btn btn-ghost btn-sm x-close" id="orderClose" data-i18n="closeBtn">Tutup</button>
+        <h2 id="orderTitle" data-i18n="ordTitle">Formulir Order</h2>
+        <p class="sub" data-i18n="ordSub">Isi brief singkatnya, lalu kirim ringkasan order lewat email — atau salin dan kirim lewat chat — bersama bukti pembayaranmu.</p>
+        <form id="orderForm">
+          <label for="fService" data-i18n="fService">Layanan</label>
+          <select id="fService" required></select>
+          <div class="row2">
+            <div>
+              <label for="fQty" data-i18n="fQty">Jumlah</label>
+              <input type="number" id="fQty" min="1" max="100" value="1" required />
+            </div>
+            <div>
+              <label data-i18n="fPay">Metode pembayaran</label>
+              <div class="pay-opt">
+                <label><input type="radio" name="paymethod" value="usdc" checked /> USDC</label>
+                <label><input type="radio" name="paymethod" value="idr" /> Rupiah (e-wallet)</label>
+              </div>
+            </div>
+          </div>
+          <label for="fName" data-i18n="fName">Nama kamu</label>
+          <input type="text" id="fName" data-i18n-ph="fNamePh" placeholder="Nama atau nama brand" autocomplete="name" />
+          <label for="fBrief" data-i18n="fBrief">Brief singkat</label>
+          <textarea id="fBrief" data-i18n-ph="fBriefPh" placeholder="Topiknya apa, untuk apa, gaya bahasa seperti apa, dan hal penting lainnya…"></textarea>
+          <div class="total-box">
+            <span data-i18n="totalLabel">Total pembayaran:</span>
+            <div class="t" id="totalOut">Rp75.000 ≈ 5 USDC</div>
+            <p id="dpNote"></p>
+          </div>
+          <label for="summaryOut" data-i18n="sumLabel">Ringkasan order (kirim via email atau chat)</label>
+          <textarea class="summary-out" id="summaryOut" readonly></textarea>
+          <div class="sheet-actions">
+            <a class="btn btn-accent" id="mailOrder" href="mailto:spanjakone88@gmail.com" data-i18n="mailBtn">Kirim Order via Email</a>
+            <button type="button" class="btn btn-ghost" id="copySummary" data-i18n="copySumBtn">Salin Ringkasan</button>
+            <button type="button" class="btn btn-ghost" id="openChatFromOrder" data-i18n="toChatBtn">Buka Chat</button>
+            <span class="copied" id="copySumOk" hidden data-i18n="copiedTxt2">Tersalin ✓</span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- CHAT WIDGET -->
+    <button type="button" class="chat-fab" id="chatFab" aria-haspopup="dialog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 11h7M8.5 14h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span data-i18n="chatFab">Chat &amp; Order</span>
+    </button>
+    <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat">
+      <div class="chat-head">
+        <div><b data-i18n="chatTitle">Asisten Etalase Apras</b><small data-i18n="chatSub">Jawaban cepat seputar layanan &amp; pembayaran</small></div>
+        <button type="button" id="chatClose" aria-label="Tutup chat">×</button>
+      </div>
+      <div class="chat-log" id="chatLog"></div>
+      <div class="quick" id="chatQuick"></div>
+      <form class="chat-form" id="chatForm">
+        <input type="text" id="chatInput" data-i18n-ph="chatPh" placeholder="Tulis pertanyaanmu…" autocomplete="off" />
+        <button type="submit" class="btn btn-accent btn-sm" data-i18n="sendBtn">Kirim</button>
+      </form>
+    </div>
+
+    <script>
+      "use strict";
+      var WALLET = "0xed7eFa15F60B6b5CF8419147d97A8125C292E5D4";
+      var ORDER_EMAIL = "spanjakone88@gmail.com";
+
+      /* ================= DATA LAYANAN ================= */
+      var CATS = [
+        { key: "all",     id: "Semua",        en: "All" },
+        { key: "artikel", id: "Artikel",      en: "Articles" },
+        { key: "caption", id: "Caption",      en: "Captions" },
+        { key: "video",   id: "Video",        en: "Video" },
+        { key: "produk",  id: "Produk",       en: "Products" },
+        { key: "dokumen", id: "Dokumen & Bahasa", en: "Docs & Language" }
+      ];
+      var SERVICES = [
+        { sid: "artikel", cat: "artikel", rp: 75000, usd: 5,
+          id: { name: "Artikel Blog / Website", time: "1×24 jam", unit: "/artikel",
+                desc: "600–800 kata, riset ringan, judul + subjudul, dan SEO dasar. Enak dibaca manusia, ramah mesin pencari." },
+          en: { name: "Blog / Website Article", time: "24 hours", unit: "/article",
+                desc: "600–800 words, light research, headline + subheadings, and basic SEO. Written for readers first, search engines second." } },
+        { sid: "paket-artikel", cat: "artikel", rp: 250000, usd: 17,
+          id: { name: "Paket Artikel (4 Artikel)", time: "2–3 hari", unit: "/paket",
+                desc: "Empat artikel, topik boleh campur. Cocok untuk mengisi blog yang lama kosong. Hemat Rp50.000 dibanding beli satuan." },
+          en: { name: "Article Bundle (4 Articles)", time: "2–3 days", unit: "/bundle",
+                desc: "Four articles, topics can be mixed. Ideal for reviving a quiet blog. Saves you money versus ordering one by one." } },
+        { sid: "gaming", cat: "artikel", rp: 100000, usd: 7, badge: true,
+          id: { name: "Artikel & Konten Gaming", time: "1×24 jam", unit: "/artikel",
+                desc: "Rilis terbaru, sejarah game, dan tips bermain — ditulis gamer untuk pembaca game. Dibuktikan tiap hari di Page Apras Gaming." },
+          en: { name: "Gaming Articles & Content", time: "24 hours", unit: "/article",
+                desc: "New releases, gaming history, and play tips — written by a gamer, for gaming readers. Proven daily on the Apras Gaming page." } },
+        { sid: "caption", cat: "caption", rp: 100000, usd: 7,
+          id: { name: "Paket Caption Medsos (10 Caption)", time: "1×24 jam", unit: "/paket",
+                desc: "10 caption Instagram/Facebook lengkap dengan hashtag. Tema dan gaya menyesuaikan brand kamu." },
+          en: { name: "Social Media Captions (10 Pack)", time: "24 hours", unit: "/pack",
+                desc: "10 Instagram/Facebook captions complete with hashtags, matched to your brand's voice and theme." } },
+        { sid: "naskah", cat: "video", rp: 40000, usd: 3,
+          id: { name: "Naskah Reel / TikTok / Shorts", time: "1×24 jam", unit: "/naskah",
+                desc: "Naskah lisan 30–60 detik: hook pembuka yang menahan penonton, isi padat, dan penutup/CTA yang jelas." },
+          en: { name: "Reels / TikTok / Shorts Script", time: "24 hours", unit: "/script",
+                desc: "A 30–60 second spoken script: a hook that holds viewers, a tight body, and a clear closing CTA." } },
+        { sid: "paket-naskah", cat: "video", rp: 175000, usd: 12,
+          id: { name: "Paket Naskah Video (5 Naskah)", time: "2 hari", unit: "/paket",
+                desc: "Lima naskah Reel/TikTok/Shorts sekaligus — stok konten seminggu tanpa kehabisan ide." },
+          en: { name: "Video Script Bundle (5 Scripts)", time: "2 days", unit: "/bundle",
+                desc: "Five Reel/TikTok/Shorts scripts at once — a week of content in the bank." } },
+        { sid: "subtitle", cat: "video", rp: 60000, usd: 4,
+          id: { name: "Subtitle Video EN / ID", time: "1×24 jam", unit: "/video ≤10 mnt",
+                desc: "Subtitle rapi dan sinkron untuk YouTube, Reel, dan TikTok. Dikirim sebagai file .srt siap unggah." },
+          en: { name: "Video Subtitles EN / ID", time: "24 hours", unit: "/video ≤10 min",
+                desc: "Clean, in-sync subtitles for YouTube, Reels, and TikTok, delivered as an upload-ready .srt file." } },
+        { sid: "transkrip", cat: "video", rp: 45000, usd: 3,
+          id: { name: "Transkrip Audio / Video", time: "1×24 jam", unit: "/10 menit",
+                desc: "Rekaman podcast, meeting, atau video diubah jadi teks rapi — dengan penanda pembicara bila perlu." },
+          en: { name: "Audio / Video Transcription", time: "24 hours", unit: "/10 minutes",
+                desc: "Podcasts, meetings, or videos turned into clean text — with speaker labels when you need them." } },
+        { sid: "deskripsi", cat: "produk", rp: 20000, usd: 1,
+          id: { name: "Deskripsi Produk", time: "1×24 jam", unit: "/produk",
+                desc: "Teks jualan untuk Shopee/Tokopedia/marketplace lain: manfaat, spesifikasi, dan kata kunci yang dicari pembeli." },
+          en: { name: "Product Description", time: "24 hours", unit: "/product",
+                desc: "Selling copy for Shopee/Tokopedia and other marketplaces: benefits, specs, and the keywords buyers actually search." } },
+        { sid: "paket-deskripsi", cat: "produk", rp: 150000, usd: 10,
+          id: { name: "Paket Deskripsi Produk (10 Produk)", time: "2 hari", unit: "/paket",
+                desc: "Sepuluh deskripsi produk dalam sekali order — katalog tokomu rapi dan konsisten." },
+          en: { name: "Product Description Bundle (10)", time: "2 days", unit: "/bundle",
+                desc: "Ten product descriptions in a single order — a tidy, consistent catalog for your store." } },
+        { sid: "cv", cat: "dokumen", rp: 60000, usd: 4,
+          id: { name: "CV + Surat Lamaran", time: "1×24 jam", unit: "/paket",
+                desc: "CV rapi satu halaman plus surat lamaran yang meyakinkan. Dikirim dalam format Word & PDF." },
+          en: { name: "CV + Cover Letter", time: "24 hours", unit: "/set",
+                desc: "A clean one-page CV plus a convincing cover letter, delivered in Word & PDF." } },
+        { sid: "ringkasan", cat: "dokumen", rp: 35000, usd: 2,
+          id: { name: "Ringkas & Rapikan Dokumen", time: "1×24 jam", unit: "/dokumen",
+                desc: "Ringkasan atau parafrase rapi dari dokumen sampai 10 halaman — laporan, materi, atau tugas." },
+          en: { name: "Document Summary & Cleanup", time: "24 hours", unit: "/document",
+                desc: "A clean summary or paraphrase of documents up to 10 pages — reports, materials, or assignments." } },
+        { sid: "terjemahan", cat: "dokumen", rp: 50000, usd: 3,
+          id: { name: "Terjemahan ID ↔ EN", time: "1×24 jam", unit: "/500 kata",
+                desc: "Sampai 500 kata, hasil natural seperti ditulis penutur asli — bukan terjemahan mesin mentah." },
+          en: { name: "Translation ID ↔ EN", time: "24 hours", unit: "/500 words",
+                desc: "Up to 500 words with natural, native-quality results — never raw machine output." } },
+        { sid: "lokalisasi", cat: "dokumen", rp: 90000, usd: 6, badge: true,
+          id: { name: "Lokalisasi EN ↔ ID (Website, App & Game)", time: "1–2 hari", unit: "/1.000 kata",
+                desc: "Lebih dari sekadar terjemahan: idiom, nada, dan konteks budaya disesuaikan — untuk brand asing yang masuk Indonesia, atau produk Indonesia yang go global." },
+          en: { name: "Localization EN ↔ ID (Web, App & Game)", time: "1–2 days", unit: "/1,000 words",
+                desc: "More than translation: idiom, tone, and cultural context adapted — for global brands entering Indonesia, or Indonesian products going global." } },
+        { sid: "edit", cat: "dokumen", rp: 30000, usd: 2,
+          id: { name: "Edit & Proofread", time: "1×24 jam", unit: "/1.000 kata",
+                desc: "Perbaikan ejaan, tata bahasa, dan alur teks. Tulisanmu sendiri, dalam versi terbaiknya." },
+          en: { name: "Editing & Proofreading", time: "24 hours", unit: "/1,000 words",
+                desc: "Spelling, grammar, and flow fixes. Your own writing, at its best." } },
+        { sid: "riset", cat: "dokumen", rp: 75000, usd: 5,
+          id: { name: "Riset Web & Data Entry", time: "1–2 hari", unit: "mulai /proyek",
+                desc: "Pengumpulan data, daftar prospek, riset kompetitor, dan input data — rapi, terstruktur, dan bisa diverifikasi." },
+          en: { name: "Web Research & Data Entry", time: "1–2 days", unit: "from /project",
+                desc: "Data gathering, prospect lists, competitor research, and data entry — tidy, structured, and verifiable." } },
+        { sid: "paket-bulanan", cat: "caption", rp: 450000, usd: 30, hidden: true,
+          id: { name: "Paket Konten Medsos Bulanan", time: "per bulan", unit: "/bulan",
+                desc: "30 caption + kalender konten satu bulan." },
+          en: { name: "Monthly Social Media Content Package", time: "per month", unit: "/month",
+                desc: "30 captions + a one-month content calendar." } }
+      ];
+
+      /* ================= I18N ================= */
+      var I18N = {
+        id: {
+          brandSub: "Jasa Tulis & Konten", navServices: "Layanan", navHow: "Cara Order", navPay: "Pembayaran",
+          heroTitle: "Tulisan rapi yang menjual — sebagian besar selesai dalam 24 jam.",
+          heroLead: "Artikel, caption, naskah video, deskripsi produk, sampai lokalisasi Inggris ↔ Indonesia. Ditulis orisinal sesuai brief kamu, oleh penutur asli Indonesia dengan bantuan AI untuk kecepatan. Order lewat chat atau email, bayar pakai USDC atau Rupiah.",
+          ctaOrder: "Pesan Sekarang", ctaMenu: "Lihat Menu Layanan",
+          chipTime: "jam untuk sebagian besar layanan", chipRev: "revisi minor gratis", chipLang: "dua bahasa", chipPay: "atau Rupiah (e-wallet)",
+          howTitle: "Cara Order", howSub: "Tanpa ribet, tanpa antre lama. Empat langkah dari brief sampai hasil jadi.",
+          s1t: "Pilih layanan & isi brief", s1d: "Klik tombol Pesan di layanan yang kamu mau, lalu ceritakan kebutuhanmu: topik, tujuan, dan gaya bahasa.",
+          s2t: "Bayar", s2d: "Kirim USDC ke alamat wallet kami, atau bayar Rupiah lewat e-wallet. Order di bawah Rp100.000 lunas di depan; di atas itu cukup DP 50%.",
+          s3t: "Kirim bukti pembayaran", s3d: "Kirim ringkasan order + hash transaksi USDC (atau screenshot transfer) lewat tombol email di formulir order, atau lewat chat di pojok kanan bawah. Pengerjaan dimulai begitu pembayaran terkonfirmasi.",
+          s4t: "Terima hasil tepat waktu", s4d: "Sebagian besar layanan selesai dalam 1×24 jam; paket yang lebih besar mengikuti estimasi di menu (2–3 hari). Hasil dikirim sebagai file Word/Google Docs/PDF plus teks siap salin. Ada yang kurang pas? Revisi minor 1× gratis.",
+          svcTitle: "Menu Layanan & Harga",
+          svcSub: "Harga pembuka dalam Rupiah dan setara USDC, dihitung dengan kurs etalase Rp15.000 ≈ 1 USDC dan dibulatkan ke angka terdekat. Pembayaran USDC mengikuti nominal USDC yang tertera.",
+          pkgTitle: "Paket Konten Medsos Bulanan",
+          pkgDesc: "30 caption + kalender konten satu bulan penuh, tema dan gaya menyesuaikan brand kamu. Sekali order, medsosmu jalan terus sebulan — tanpa mikir tiap hari.",
+          pkgPer: "/ bulan", ctaOrderPkg: "Pesan Paket Ini",
+          payTitle: "Pembayaran USDC",
+          paySub: "Untuk klien dari mana pun di dunia: bayar dengan USDC (stablecoin setara dolar AS) ke wallet kami. Cepat, tanpa perlu rekening bank internasional.",
+          qrCap: "Pindai untuk menyalin alamat wallet", addrLabel: "Alamat wallet (EVM)",
+          copyBtn: "Salin Alamat", copiedTxt: "Alamat tersalin ✓", copiedTxt2: "Tersalin ✓",
+          netLabel: "Jaringan yang diterima (USDC):",
+          rule1: "Pastikan mengirim USDC di salah satu jaringan di atas ke alamat yang persis sama — alamat ini sama untuk semua jaringan EVM.",
+          rule2: "Setelah membayar, kirim hash transaksi (tx hash) lewat email dari formulir order atau lewat chat untuk konfirmasi. Pengerjaan dimulai setelah pembayaran terlihat masuk.",
+          rule3: "Lebih nyaman Rupiah? Bayar lewat e-wallet (DANA/OVO/GoPay) juga bisa — minta nomornya lewat chat.",
+          portoTitle: "Bukti Kerja",
+          portoDesc: "Page Facebook berisi artikel dan reel gaming orisinal yang terbit setiap hari — contoh nyata kualitas tulisan dan konsistensi pengerjaan yang akan kamu dapatkan.",
+          portoBtn: "Lihat Contoh Artikel",
+          faqTitle: "Sering Ditanyakan",
+          q1: "Bagaimana cara order?", a1: "Pilih layanan, klik Pesan, dan isi brief singkat (topik + untuk apa). Lalu bayar USDC ke alamat wallet di halaman ini atau Rupiah via e-wallet, dan kirim ringkasan order + buktinya lewat tombol email di formulir order atau lewat chat. Pengerjaan dimulai setelah pembayaran terkonfirmasi.",
+          q2: "Bayar pakai apa saja?", a2: "USDC di jaringan Base, Arbitrum, Ethereum, BSC, Optimism, atau Polygon — cocok untuk klien luar negeri. Untuk klien Indonesia, Rupiah lewat e-wallet (DANA/OVO/GoPay) juga diterima; nomornya bisa diminta lewat chat.",
+          q3: "Berapa lama pengerjaannya?", a3: "Umumnya 1×24 jam sejak pembayaran terkonfirmasi. Paket yang lebih besar butuh 2–3 hari. Butuh kilat di bawah 6 jam? Bisa dengan tambahan 50% — tanyakan dulu ketersediaannya lewat tombol email di formulir order.",
+          q4: "Kalau hasilnya kurang pas?", a4: "Setiap order termasuk revisi minor 1× gratis: salah ketik, ganti kata, atau sesuaikan nada. Sampaikan saja catatannya lewat email atau chat, langsung diperbaiki.",
+          footTag: "Jasa Tulis & Konten · Indonesia, melayani klien di seluruh dunia",
+          footPay: "Pembayaran: USDC (EVM) · Rupiah via e-wallet",
+          closeBtn: "Tutup", ordTitle: "Formulir Order",
+          ordSub: "Isi brief singkatnya, lalu kirim ringkasan order lewat email — atau salin dan kirim lewat chat — bersama bukti pembayaranmu.",
+          fService: "Layanan", fQty: "Jumlah", fPay: "Metode pembayaran", fName: "Nama kamu",
+          fNamePh: "Nama atau nama brand", fBrief: "Brief singkat",
+          fBriefPh: "Topiknya apa, untuk apa, gaya bahasa seperti apa, dan hal penting lainnya…",
+          totalLabel: "Total pembayaran:", sumLabel: "Ringkasan order (kirim via email atau chat)",
+          copySumBtn: "Salin Ringkasan", toChatBtn: "Buka Chat", mailBtn: "Kirim Order via Email", chatClose: "Tutup chat",
+          chatFab: "Chat & Order", chatTitle: "Asisten Etalase Apras", chatSub: "Jawaban cepat seputar layanan & pembayaran",
+          chatPh: "Tulis pertanyaanmu…", sendBtn: "Kirim",
+          badgeGlobal: "Unggulan Global", orderBtn: "Pesan",
+          dpFull: "Pembayaran lunas di depan untuk order di bawah Rp100.000.",
+          dpHalf: "Order ini bisa DP 50% dulu: {amt} — pelunasan saat hasil dikirim.",
+          dpHalfUsdc: "Order ini bisa DP 50% dulu: {amt} — pelunasan saat hasil dikirim.",
+          payUsdcLine: "Bayar {amt} ke wallet:\n" + WALLET + "\n(Base / Arbitrum / Ethereum / BSC / Optimism / Polygon)",
+          payIdrLine: "Untuk pembayaran Rupiah, minta nomor e-wallet (DANA/OVO/GoPay) lewat tombol email di formulir order, lalu kirim screenshot buktinya lewat email yang sama.",
+          sumHead: "ORDER JASA APRAS",
+          sumService: "Layanan", sumQty: "Jumlah", sumName: "Nama", sumBrief: "Brief", sumTotal: "Total", sumPay: "Pembayaran",
+          chatHello: "Halo! Selamat datang di Etalase Jasa Apras 👋\nAku bisa bantu jawab soal harga, cara order, dan pembayaran USDC. Pilih topik di bawah, atau ketik pertanyaanmu.",
+          chatQPrice: "Harga & layanan", chatQOrder: "Cara order", chatQPay: "Bayar pakai USDC", chatQRev: "Revisi & pengerjaan",
+          chatAPrice: "Semua layanan ada di menu di halaman ini — mulai Rp20.000 (deskripsi produk) sampai paket bulanan Rp450.000. Unggulan untuk klien global: Lokalisasi EN↔ID (Rp90.000/1.000 kata), Subtitle (Rp60.000/video), dan Artikel Gaming (Rp100.000/artikel). Gulir ke bagian Layanan, atau klik tombol Pesan untuk mulai order.",
+          chatAOrder: "Cara ordernya gampang:\n1. Pilih layanan & isi brief di formulir order\n2. Bayar USDC ke wallet kami (atau Rupiah via e-wallet)\n3. Kirim ringkasan order + hash transaksi lewat tombol email di formulir order\n4. Hasil jadi dalam 1×24 jam + revisi minor 1× gratis",
+          chatAPay: "Kami menerima USDC di jaringan Base, Arbitrum, Ethereum, BSC, Optimism, dan Polygon.\n\nAlamat wallet:\n" + WALLET + "\n\nSetelah transfer, kirim hash transaksinya lewat tombol email di formulir order untuk konfirmasi ya.",
+          chatARev: "Pengerjaan umumnya 1×24 jam sejak pembayaran terkonfirmasi (paket besar 2–3 hari). Setiap order termasuk revisi minor 1× gratis. Butuh kilat di bawah 6 jam? Bisa, +50% — tanya dulu ketersediaannya.",
+          chatFallback: "Siap, pertanyaanmu kucatat di sini. Asisten ini menjawab otomatis seputar harga, cara order, pembayaran USDC, dan revisi. Untuk bicara langsung dengan Apras, buka formulir order dan gunakan tombol Kirim Order via Email — brief dan pertanyaanmu langsung masuk ke inbox Apras.",
+          chatStartOrder: "Mulai Order"
+        },
+        en: {
+          brandSub: "Writing & Content Services", navServices: "Services", navHow: "How to Order", navPay: "Payment",
+          heroTitle: "Clean writing that sells — most orders done within 24 hours.",
+          heroLead: "Articles, captions, video scripts, product descriptions, and English ↔ Indonesian localization. Written original to your brief by a native Indonesian writer, AI-assisted for speed. Order via chat or email, pay with USDC or Indonesian Rupiah.",
+          ctaOrder: "Order Now", ctaMenu: "See the Service Menu",
+          chipTime: "hours for most services", chipRev: "free minor revision", chipLang: "two languages", chipPay: "or Rupiah (e-wallet)",
+          howTitle: "How to Order", howSub: "No fuss, no long queues. Four steps from brief to finished work.",
+          s1t: "Pick a service & send your brief", s1d: "Click Order on the service you want and tell us what you need: topic, purpose, and tone of voice.",
+          s2t: "Pay", s2d: "Send USDC to our wallet address, or pay in Rupiah via e-wallet. Orders under Rp100,000 are paid in full upfront; above that, a 50% deposit is enough.",
+          s3t: "Send your payment proof", s3d: "Send the order summary + your USDC transaction hash (or transfer screenshot) via the email button in the order form, or through the chat at the bottom right. Work starts as soon as payment is confirmed.",
+          s4t: "Receive your work on time", s4d: "Most services are done within 24 hours; larger bundles follow the estimate shown in the menu (2–3 days). Delivered as a Word/Google Docs/PDF file plus copy-ready text. Something not quite right? One free minor revision is included.",
+          svcTitle: "Service Menu & Prices",
+          svcSub: "Opening prices in Rupiah with USDC equivalents, converted at the storefront rate of Rp15,000 ≈ 1 USDC and rounded to the nearest whole number. USDC payments follow the USDC amount shown.",
+          pkgTitle: "Monthly Social Media Content Package",
+          pkgDesc: "30 captions plus a full one-month content calendar, themed and styled to your brand. Order once and your socials keep moving all month — no daily thinking required.",
+          pkgPer: "/ month", ctaOrderPkg: "Order This Package",
+          payTitle: "Pay with USDC",
+          paySub: "For clients anywhere in the world: pay with USDC (a US-dollar stablecoin) to our wallet. Fast, with no international bank account needed.",
+          qrCap: "Scan to copy the wallet address", addrLabel: "Wallet address (EVM)",
+          copyBtn: "Copy Address", copiedTxt: "Address copied ✓", copiedTxt2: "Copied ✓",
+          netLabel: "Accepted networks (USDC):",
+          rule1: "Make sure you send USDC on one of the networks above to the exact address shown — this address is the same across all EVM networks.",
+          rule2: "After paying, send your transaction hash (tx hash) via the email button in the order form or through the chat for confirmation. Work begins once the payment shows up.",
+          rule3: "Prefer Rupiah? Payment via e-wallet (DANA/OVO/GoPay) is also available — just ask for the number in the chat.",
+          portoTitle: "Proof of Work",
+          portoDesc: "A Facebook Page publishing original gaming articles and reels every single day — real proof of the writing quality and consistency you will get.",
+          portoBtn: "See a Sample Article",
+          faqTitle: "Frequently Asked Questions",
+          q1: "How do I order?", a1: "Pick a service, click Order, and fill in a short brief (topic + what it's for). Then pay USDC to the wallet address on this page or Rupiah via e-wallet, and send the order summary + proof via the email button in the order form or through the chat. Work starts once payment is confirmed.",
+          q2: "What payment methods are accepted?", a2: "USDC on Base, Arbitrum, Ethereum, BSC, Optimism, or Polygon — ideal for international clients. Indonesian clients can also pay in Rupiah via e-wallet (DANA/OVO/GoPay); ask for the number in the chat.",
+          q3: "How long does it take?", a3: "Usually within 24 hours of confirmed payment. Larger bundles take 2–3 days. Need it in under 6 hours? Rush delivery is available at +50% — ask about availability first via the order form's email button.",
+          q4: "What if the result isn't quite right?", a4: "Every order includes one free minor revision: typos, word swaps, or tone adjustments. Just send your notes via email or chat and it gets fixed.",
+          footTag: "Writing & Content Services · Indonesia, serving clients worldwide",
+          footPay: "Payment: USDC (EVM) · Rupiah via e-wallet",
+          closeBtn: "Close", ordTitle: "Order Form",
+          ordSub: "Fill in a short brief, then send the order summary by email — or copy it and send it via chat — together with your payment proof.",
+          fService: "Service", fQty: "Quantity", fPay: "Payment method", fName: "Your name",
+          fNamePh: "Your name or brand name", fBrief: "Short brief",
+          fBriefPh: "What's the topic, what's it for, what tone, and anything else that matters…",
+          totalLabel: "Total payment:", sumLabel: "Order summary (send via email or chat)",
+          copySumBtn: "Copy Summary", toChatBtn: "Open Chat", mailBtn: "Send Order via Email", chatClose: "Close chat",
+          chatFab: "Chat & Order", chatTitle: "Apras Storefront Assistant", chatSub: "Quick answers about services & payment",
+          chatPh: "Type your question…", sendBtn: "Send",
+          badgeGlobal: "Global Pick", orderBtn: "Order",
+          dpFull: "Full payment upfront for orders under Rp100,000.",
+          dpHalf: "This order can start with a 50% deposit: {amt} — the rest is due on delivery.",
+          dpHalfUsdc: "This order can start with a 50% deposit: {amt} — the rest is due on delivery.",
+          payUsdcLine: "Pay {amt} to this wallet:\n" + WALLET + "\n(Base / Arbitrum / Ethereum / BSC / Optimism / Polygon)",
+          payIdrLine: "For Rupiah payment, ask for the e-wallet number (DANA/OVO/GoPay) via the email button in the order form, then send your transfer screenshot by email.",
+          sumHead: "APRAS SERVICES ORDER",
+          sumService: "Service", sumQty: "Quantity", sumName: "Name", sumBrief: "Brief", sumTotal: "Total", sumPay: "Payment",
+          chatHello: "Hi! Welcome to the Apras services storefront 👋\nI can help with prices, how to order, and USDC payments. Pick a topic below, or type your question.",
+          chatQPrice: "Prices & services", chatQOrder: "How to order", chatQPay: "Pay with USDC", chatQRev: "Revisions & timing",
+          chatAPrice: "All services are in the menu on this page — from Rp20,000 (product description) up to the Rp450,000 monthly package. Global picks: EN↔ID Localization (Rp90,000/1,000 words), Subtitles (Rp60,000/video), and Gaming Articles (Rp100,000/article). Scroll to the Services section, or tap Order to start.",
+          chatAOrder: "Ordering is easy:\n1. Pick a service & fill the brief in the order form\n2. Pay USDC to our wallet (or Rupiah via e-wallet)\n3. Send the order summary + tx hash via the email button in the order form\n4. Done within 24 hours + 1 free minor revision",
+          chatAPay: "We accept USDC on Base, Arbitrum, Ethereum, BSC, Optimism, and Polygon.\n\nWallet address:\n" + WALLET + "\n\nAfter transferring, send the transaction hash via the email button in the order form for confirmation.",
+          chatARev: "Turnaround is usually 24 hours from confirmed payment (larger bundles 2–3 days). Every order includes one free minor revision. Need it in under 6 hours? Rush is +50% — ask about availability first.",
+          chatFallback: "Got it — this assistant answers automatically about prices, ordering, USDC payment, and revisions. To talk directly with Apras, open the order form and use the Send Order via Email button — your brief and questions go straight to Apras's inbox.",
+          chatStartOrder: "Start an Order"
+        }
+      };
+
+      var lang = "id";
+      var activeCat = "all";
+      var $ = function (s) { return document.querySelector(s); };
+      var fmtRp = function (n) { return "Rp" + n.toLocaleString("id-ID"); };
+
+      function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.id[key] || key; }
+
+      function applyLang() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var k = el.getAttribute("data-i18n");
+          if (I18N[lang][k]) el.innerHTML = I18N[lang][k];
+        });
+        document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+          var k = el.getAttribute("data-i18n-ph");
+          if (I18N[lang][k]) el.setAttribute("placeholder", I18N[lang][k]);
+        });
+        $("#langId").setAttribute("aria-pressed", lang === "id" ? "true" : "false");
+        $("#langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+        $("#chatClose").setAttribute("aria-label", t("chatClose"));
+        renderFilters(); renderServices(); fillServiceOptions(); updateOrder(); renderQuick();
+      }
+
+      /* ================= RENDER LAYANAN ================= */
+      function renderFilters() {
+        var box = $("#filters"); box.innerHTML = "";
+        CATS.forEach(function (c) {
+          var b = document.createElement("button");
+          b.type = "button"; b.textContent = c[lang];
+          b.setAttribute("aria-pressed", activeCat === c.key ? "true" : "false");
+          b.addEventListener("click", function () { activeCat = c.key; renderFilters(); renderServices(); });
+          box.appendChild(b);
+        });
+      }
+      function renderServices() {
+        var grid = $("#svcGrid"); grid.innerHTML = "";
+        SERVICES.filter(function (s) { return !s.hidden; })
+          .filter(function (s) { return activeCat === "all" || s.cat === activeCat; })
+          .forEach(function (s) {
+            var d = s[lang];
+            var card = document.createElement("article"); card.className = "card";
+            var html = "";
+            if (s.badge) html += '<span class="tag">' + t("badgeGlobal") + "</span>";
+            html += "<h3>" + d.name + "</h3><p>" + d.desc + "</p>";
+            html += '<div class="meta"><div class="price">' + fmtRp(s.rp) + " " + d.unit +
+                    "<small>≈ " + s.usd + " USDC</small></div>" +
+                    '<span class="time">' + d.time + "</span></div>";
+            html += '<button type="button" class="btn btn-accent btn-sm" data-order="' + s.sid + '">' + t("orderBtn") + "</button>";
+            card.innerHTML = html;
+            grid.appendChild(card);
+          });
+        grid.querySelectorAll("[data-order]").forEach(function (b) {
+          b.addEventListener("click", function () { openOrder(b.getAttribute("data-order")); });
+        });
+      }
+
+      /* ================= ORDER SHEET ================= */
+      var overlay = $("#orderOverlay");
+      function fillServiceOptions() {
+        var sel = $("#fService"); var cur = sel.value; sel.innerHTML = "";
+        SERVICES.forEach(function (s) {
+          var o = document.createElement("option");
+          o.value = s.sid; o.textContent = s[lang].name + " — " + fmtRp(s.rp) + " / " + s.usd + " USDC";
+          sel.appendChild(o);
+        });
+        if (cur) sel.value = cur;
+      }
+      function currentService() {
+        var id = $("#fService").value;
+        for (var i = 0; i < SERVICES.length; i++) if (SERVICES[i].sid === id) return SERVICES[i];
+        return SERVICES[0];
+      }
+      function payMethod() {
+        var r = document.querySelector('input[name="paymethod"]:checked');
+        return r ? r.value : "usdc";
+      }
+      function updateOrder() {
+        var s = currentService();
+        var qty = Math.max(1, parseInt($("#fQty").value, 10) || 1);
+        var totalRp = s.rp * qty, totalUsd = s.usd * qty;
+        $("#totalOut").textContent = fmtRp(totalRp) + "  ≈  " + totalUsd + " USDC";
+        var dp = $("#dpNote");
+        if (totalRp < 100000) dp.textContent = t("dpFull");
+        else if (payMethod() === "usdc") dp.textContent = t("dpHalfUsdc").replace("{amt}", (totalUsd / 2) + " USDC (" + fmtRp(Math.round(totalRp / 2)) + ")");
+        else dp.textContent = t("dpHalf").replace("{amt}", fmtRp(Math.round(totalRp / 2)));
+        var payLine = payMethod() === "usdc"
+          ? t("payUsdcLine").replace("{amt}", totalUsd + " USDC")
+          : t("payIdrLine");
+        var lines = [
+          t("sumHead"),
+          t("sumService") + ": " + s[lang].name,
+          t("sumQty") + ": " + qty,
+          t("sumName") + ": " + ($("#fName").value || "-"),
+          t("sumBrief") + ": " + ($("#fBrief").value || "-"),
+          t("sumTotal") + ": " + fmtRp(totalRp) + " ≈ " + totalUsd + " USDC",
+          t("sumPay") + ":\n" + payLine
+        ];
+        $("#summaryOut").value = lines.join("\n");
+        var subject = "Order Jasa Apras — " + s[lang].name + " x" + qty;
+        $("#mailOrder").href = "mailto:" + ORDER_EMAIL +
+          "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(lines.join("\n"));
+      }
+      function openOrder(serviceId) {
+        fillServiceOptions();
+        if (serviceId) $("#fService").value = serviceId;
+        updateOrder();
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeOrder() { overlay.classList.remove("open"); document.body.style.overflow = ""; }
+      document.querySelectorAll("[data-open-order]").forEach(function (b) {
+        b.addEventListener("click", function () { openOrder(b.getAttribute("data-open-order") || null); });
+      });
+      $("#orderClose").addEventListener("click", closeOrder);
+      overlay.addEventListener("click", function (e) { if (e.target === overlay) closeOrder(); });
+      ["fService", "fQty", "fName", "fBrief"].forEach(function (id) {
+        $("#" + id).addEventListener("input", updateOrder);
+        $("#" + id).addEventListener("change", updateOrder);
+      });
+      document.querySelectorAll('input[name="paymethod"]').forEach(function (r) {
+        r.addEventListener("change", updateOrder);
+      });
+
+      /* ================= COPY ================= */
+      function copyText(text, okEl) {
+        function done() {
+          okEl.hidden = false;
+          setTimeout(function () { okEl.hidden = true; }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+        } else fallback();
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+      $("#copyAddr").addEventListener("click", function () { copyText(WALLET, $("#copyOk")); });
+      $("#copySummary").addEventListener("click", function () { copyText($("#summaryOut").value, $("#copySumOk")); });
+
+      /* ================= CHAT ================= */
+      var panel = $("#chatPanel"), log = $("#chatLog"), greeted = false;
+      function addMsg(text, who) {
+        var d = document.createElement("div");
+        d.className = "msg " + who; d.textContent = text;
+        log.appendChild(d); log.scrollTop = log.scrollHeight;
+        return d;
+      }
+      function renderQuick() {
+        var q = $("#chatQuick"); q.innerHTML = "";
+        [["chatQPrice", "chatAPrice"], ["chatQOrder", "chatAOrder"], ["chatQPay", "chatAPay"], ["chatQRev", "chatARev"]]
+          .forEach(function (pair) {
+            var b = document.createElement("button");
+            b.type = "button"; b.textContent = t(pair[0]);
+            b.addEventListener("click", function () {
+              addMsg(t(pair[0]), "me");
+              setTimeout(function () { addMsg(t(pair[1]), "bot"); }, 250);
+            });
+            q.appendChild(b);
+          });
+        var o = document.createElement("button");
+        o.type = "button"; o.textContent = t("chatStartOrder");
+        o.addEventListener("click", function () { panel.classList.remove("open"); openOrder(null); });
+        q.appendChild(o);
+      }
+      function botReply(text) {
+        var low = text.toLowerCase();
+        if (/(harga|price|biaya|cost|tarif|berapa)/.test(low)) return t("chatAPrice");
+        if (/(order|pesan|beli|buy|gimana|bagaimana|how)/.test(low)) return t("chatAOrder");
+        if (/(usdc|bayar|pay|wallet|kripto|crypto|transfer)/.test(low)) return t("chatAPay");
+        if (/(revisi|revision|lama|duration|cepat|fast|kapan|when)/.test(low)) return t("chatARev");
+        if (/(halo|hai|hello|hi|hei)\b/.test(low)) return t("chatHello");
+        return t("chatFallback");
+      }
+      function openChat() {
+        panel.classList.add("open");
+        if (!greeted) { greeted = true; addMsg(t("chatHello"), "bot"); }
+        setTimeout(function () { $("#chatInput").focus(); }, 60);
+      }
+      $("#chatFab").addEventListener("click", function () {
+        if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") { window.Tawk_API.maximize(); return; }
+        panel.classList.contains("open") ? panel.classList.remove("open") : openChat();
+      });
+      $("#chatClose").addEventListener("click", function () { panel.classList.remove("open"); });
+      $("#openChatFromOrder").addEventListener("click", function () { closeOrder(); openChat(); });
+      $("#chatForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var inp = $("#chatInput"); var v = inp.value.trim();
+        if (!v) return;
+        addMsg(v, "me"); inp.value = "";
+        setTimeout(function () { addMsg(botReply(v), "bot"); }, 300);
+      });
+
+      /* ================= BAHASA ================= */
+      $("#langId").addEventListener("click", function () { lang = "id"; applyLang(); });
+      $("#langEn").addEventListener("click", function () { lang = "en"; applyLang(); });
+
+      /* ================= TAWK.TO (live chat admin) =================
+         Live chat sungguhan via Tawk.to — Property ID & Widget ID di bawah
+         berasal dari kode embed resmi Tawk.to untuk etalase ini
+         (https://embed.tawk.to/6b0c4500d8564f3cfe5d8d10/1k8jur397).
+         Widget Tawk.to aktif: tombol Chat membuka chat langsung ke HP admin.
+         Jika widget gagal dimuat, asisten etalase bawaan tetap bekerja. */
+      var TAWK_PROPERTY_ID = "6b0c4500d8564f3cfe5d8d10";
+      var TAWK_WIDGET_ID = "1k8jur397";
+      if (TAWK_PROPERTY_ID) {
+        window.Tawk_API = window.Tawk_API || {};
+        window.Tawk_LoadStart = new Date();
+        var s1 = document.createElement("script");
+        s1.async = true;
+        s1.src = "https://embed.tawk.to/" + TAWK_PROPERTY_ID + "/" + TAWK_WIDGET_ID;
+        s1.charset = "UTF-8";
+        s1.setAttribute("crossorigin", "*");
+        document.body.appendChild(s1);
+      }
+
+      applyLang();
+    </script>
+  </body>
+</html>
